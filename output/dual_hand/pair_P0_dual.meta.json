@@ -1,0 +1,25 @@
+{
+  "mode": "dual",
+  "source": "/tmp/two.avi",
+  "label": "pair",
+  "person_id": 0,
+  "sample_id": 0,
+  "frames": 40,
+  "detected": {
+    "Right": 60,
+    "Left": 60
+  },
+  "calibration": "/home/fisal/video2glove/calibration/a3_stats.json",
+  "channels": {
+    "flex": 10,
+    "imu": 2,
+    "accel": 6,
+    "gyro": 6
+  },
+  "match_alpha": 0.0,
+  "flex_invert": false,
+  "gyro_gain": 1.0,
+  "gyro_gain_fixed": 0.3,
+  "linear_gain": null,
+  "seed": 0
+}

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Thin launcher that always uses the Python 3.12 venv (.venv312).
+#
+#   ./v2g gen   --input videos/alef.mp4 --label alef --person 0 --plot
+#   ./v2g gen   --input clip.mp4 --dual --label "hi"        (10 flex + 2 IMU)
+#   ./v2g compare --syn output/single_hand/x.csv --label alef
+#   ./v2g calibrate
+#   ./v2g alphabet                (English A-I,K-Y, from external photos)
+#   ./v2g videos                  (MediaPipe overlay demo clips + reel)
+#   ./v2g signbridge --syn output/single_hand/english_alphabet_single_hand.csv
+#   ./v2g cmp-sb --syn output/single_hand/english_alphabet_signbridge.csv --real <static_signs.csv>
+#   ./v2g validate --train output/single_hand/english_alphabet_single_hand.csv
+#   ./v2g test
+#   ./v2g --help
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$DIR/.venv312/bin/python"
+export PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}"
+
+sub="${1:-gen}"
+[ $# -gt 0 ] && shift || true
+
+case "$sub" in
+  gen|generate|video)
+    exec "$PY" -m src.video2glove "$@" ;;
+  compare|cmp)
+    exec "$PY" "$DIR/compare.py" "$@" ;;
+  calibrate|calib)
+    exec "$PY" "$DIR/build_calibration.py" "$@" ;;
+  alphabet|abc)
+    exec "$PY" "$DIR/make_alphabet_dataset.py" "$@" ;;
+  videos|vid)
+    exec "$PY" "$DIR/make_alphabet_videos.py" "$@" ;;
+  validate|val)
+    exec "$PY" "$DIR/validate.py" "$@" ;;
+  signbridge|sb)
+    exec "$PY" "$DIR/to_signbridge.py" "$@" ;;
+  cmp-sb|comparesb)
+    exec "$PY" "$DIR/compare_signbridge.py" "$@" ;;
+  test)
+    exec "$PY" "$DIR/tests/test_pipeline.py" "$@" ;;
+  -h|--help|help)
+    awk 'NR==1{next} /^#/{sub(/^# ?/,"");print;next} {exit}' "${BASH_SOURCE[0]}" ;;
+  *)
+    echo "unknown command: $sub" >&2
+    awk 'NR==1{next} /^#/{sub(/^# ?/,"");print;next} {exit}' "${BASH_SOURCE[0]}" >&2
+    exit 2 ;;
+esac
