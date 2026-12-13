@@ -1,0 +1,18 @@
+{
+  "mode": "single",
+  "source": "/tmp/one.avi",
+  "label": "alef",
+  "person_id": 0,
+  "gesture_id": 0,
+  "frames": 100,
+  "native_frames": 60,
+  "hand": "any",
+  "calibration": "/home/fisal/video2glove/calibration/a3_stats.json",
+  "match_alpha": 0.0,
+  "flex_invert": false,
+  "gyro_gain": 1.0,
+  "gyro_gain_fixed": 0.3,
+  "linear_gain": null,
+  "seed": 0,
+  "output": 0
+}

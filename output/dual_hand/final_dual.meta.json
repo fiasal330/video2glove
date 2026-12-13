@@ -1,0 +1,23 @@
+{
+  "mode": "dual",
+  "source": "/tmp/two_evens.avi",
+  "label": "signal phrase",
+  "person_id": 0,
+  "sample_id": 0,
+  "frames": 90,
+  "detected": {
+    "Right": 90,
+    "Left": 90
+  },
+  "calibration": "/home/fisal/video2glove/calibration/a3_stats.json",
+  "channels": {
+    "flex": 10,
+    "imu": 2,
+    "accel": 6,
+    "gyro": 6
+  },
+  "match_alpha": 0.0,
+  "flex_invert": false,
+  "gyro_gain": 1.0,
+  "seed": 0
+}

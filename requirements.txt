@@ -1,0 +1,9 @@
+# Verified working set on Python 3.12 (mediapipe classic API).
+# NOTE: the system Python is 3.14; mediapipe 1.3.0 (LiteRT build) crashes there,
+# so this project uses the .venv312 environment created by uv.
+mediapipe==0.10.21
+opencv-python-headless==4.11.0.86
+numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.6
+matplotlib

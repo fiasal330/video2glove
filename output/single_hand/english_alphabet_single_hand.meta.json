@@ -1,0 +1,444 @@
+{
+  "source_dataset": "Marxulia/asl_sign_languages_alphabets_v03",
+  "created": 1796801301,
+  "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y"
+  ],
+  "missing": [],
+  "rows": 2400,
+  "frames_per_letter": 100,
+  "note": "English ASL static letters from external photos (not our glove datasets).",
+  "details": {
+    "A": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/A.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/5/image/image.jpg?Expires=1796804870&Signature=OxDOLiIc6I-8Blw2CQnuIt-40OcHdGryixVLdc-PWW4jgBqLHKS-A~pYd~oYYGiiCAau~ZqS8apFHWjl-UkcDuQhga1lswaZ9hjDXplVdWQua6vRKiWRax1PAuowcOMYlvszkAwNo4brDpkH18vnNWlRHEZOco4dLQUtOFy6KcVnQ2islezxQWNQwbPcrBEQcZ5IzH7qaR3IrJCYA3RsQhSA-uNOPAD~kS-cb4CaiX-NUDtW76kI0kgpnQPIKlB8ykrkhI9gm-Sevd~Fk7iOKHHvl4FuxGJEtlkRzLmUkHYvQXgnOM9GEA3yBvLY3n7l7tXviQG0ZvR4McVZ42dWtg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.0,
+        0.7,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "B": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/B.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/424/image/image.jpg?Expires=1796804872&Signature=YhmWMw1lp3Z7bue6QqopZF9CwEYUuOekKbfVkXvxaAYJDmtz5y0Fw93DTLY6kmXtE6zuK-7JPanLpBFOGwDxj~S0jzjThlU9QN7osx-Bhaha37AoeiC~MLX7L5EIS2lslu3iJlMimNIR4Shf62d87f4wnSGCPXEIYpt9-h8yQIPkdh-FacPsdWs9ZkiD5~2X3mj79A0ONb2BdUEVRiJGyzOjEcce4ri67HpEP3L7~vqzuQrQlpKcVJeIUa~~Kq4meviuBfxIvMqKlfrca1ekaYrQiFVE7iUCjoGK6Wx~7e8wZXtEvKndD2QQAFv-dSeNV2HH3Z77C8obh352yIEUDw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "C": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/C.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/842/image/image.jpg?Expires=1796804872&Signature=GBvrrK6rd0p9Em0YcAkkUEHrrBbE-bjupivIeMreCwLMqQ7X3TctnQPoZkQrYkbu-82be2xy3j5DSa4DNWQUGk~tDEGd5u0PZDtNmYPMk-qseyrCFUtBsAtxnFVVfryaH7R-VRW6016Q3c0IvETZqzHx1WZbq7Ya-idXXWT-dkShd-BsJUIJvYU254JQ8FNvvASGpCgj0BEUthuVmnzyT5d0uSOYVPAFkh7W28UdVuSVoPGQrcmd3G3Zz4Jz6v7PFzQPiVobL0d9PiJohHzqlYgdDYu6JzIMYR1Cy8tPNkSJACU-5W0GwA73EGeVK32WRnp3hqi7cqNE7gDYx5a0PA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.1,
+        0.3,
+        0.3,
+        0.4,
+        0.3
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "D": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/D.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/1259/image/image.jpg?Expires=1796804873&Signature=oJDzm6hmsSLZ67LN4R5uUlZXxs~jA3frjyrRfJOiClCJQNgiUYxaiaxWyHWQsPbm0fjc1wvCHDpZXR0FzOaxHTRDzYid-8mNeFFengQhQYesBpIzyxRhPGg7H~zneI7X~rdnRxT7-YrJKCH3Z9B8WkAV~uGLUIZUtlPekdF79BYpNtF0o9YHl17v~MbcUsANaFUVLLe5V1ViTEkATHPqTxiUITZ6lfpl5M2lecGHY6STgumkUoxwoB7zwoBffgDC4V0rdrAYpaXBUh2ki-ZnrwxAghWWSYdTEmEW~NkIdyS9EMK0yxTf7g7FE7QBefQznKoQU7BR1wjLRoVrzZ86hw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.3,
+        0.0,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "touch": [
+        0,
+        1
+      ]
+    },
+    "E": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/E.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/1678/image/image.jpg?Expires=1796804874&Signature=a2jSAJP-E71G0LhWDxR56zbRtfcJlwYIKcLJ2VmLY8sUVLj~2axd2uBNGYNIyDLKbkQB7RQf3O4dzcYjTaPAsZDAFHxXCZbEhCYu5FEeQrSxThyo09I4mChLCGCtJPpbhnZb-ZwZPpYmRUJ3coLtUTHRRt9dZpzkYNjGfk7vdhBx~vBsiGZ9vkUZWkcklv21hpFrWAJFOFdVBIN60JwEsDdjgSWGgnstVUynM3KlFEIq-E7cMiYbZG2bd9KPg5WBGrewmpDRd5CsAsp9cV04XDgSK3KkFBkRhX3mOnfC-RP-pjh4TDupMct0mxd1Ir43G1rWMWwVuWz7MpxnFtDTrw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.5,
+        0.9,
+        1.0,
+        1.0,
+        0.9
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "F": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/F.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/2098/image/image.jpg?Expires=1796804874&Signature=vcOIG13Ahd0eyaAwuDBzO~4sLXIShFt-8NER3U79QQAMc3~Cn5oo72mU09WC6tyZKLvcdFB-b3cC0ClBGCPS2z-trt~ofgpxiZQMbQkg3tOG8nlY8~W3GY4q2-8PG6vDHoIbkc1oXW-1A9OA5uzElB5BIEI9JbQcCyNwnwYEOs-q5MjMd9FoUFVtcJzG2VIMJ0T937kmLdne66RBaTffkdvNnjcY7himlHq93Hp7NWf9y3itfPtLnyfOCWcataxzYx~OmGtqCFZV8VcEZU6l0ks1403hII2VtPnGZRnzgVQmrMxr0wA5g43izlRNLWaTbMpxzDjlZbjaXeMsc3AtQQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.1,
+        0.5,
+        0.0,
+        0.0,
+        0.1
+      ],
+      "touch": [
+        1,
+        0
+      ]
+    },
+    "G": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/G.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/2518/image/image.jpg?Expires=1796804876&Signature=HifuCYwA6Dy1huB3PG2odyv4roBj3-KR8jMvbactrNVo7lZCh0JnwP5xRC8aPxxJQhmABbzRlJsbIvxZKIEWvNCkTBXn7zC91N0lnNRtVCC1D7Mjvh4JwK2g8KzusRayejW3aBwuWhisVEbgLX2gIZxUO6MErZYGn7UEPDDQGXCmpAQiOkGNgYfBcxqfWj92-rr7kKwNpfhfkvXeQI4eff~ZvwAr0opZa4NNuZnEQ18uD3BQPGfcT2N4MTGLB2EUIJAMlP5WcfVIJUlR8~~p1XfJue6lhyVnyDMrMuRpY0muSV2MT9VgD6s6irNAo6DRVwWQmzlG~i1QkKR53ODh0w__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.2,
+        0.0,
+        0.8,
+        0.9,
+        0.9
+      ],
+      "touch": [
+        1,
+        0
+      ]
+    },
+    "H": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/H.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/2938/image/image.jpg?Expires=1796804878&Signature=QGEMt2y-Grs1~lTlXY4IwPelS0fxHq5OZLMDXk4oAmWWfII04fu3-AQBavuatVPv~CWx0L6rgsBzJhvTiB7EN5XOlerHa~WPTK118ChRF0v4iVSokr9etu7fwVCD4mKafT67ceqvtQmxLlhbIxit45I9lcoOw2e8FuvSKz1E2wQQkcEDmWsVOvS-LXRR9MnGWlJq5-7oDdtRqcH8eqTrGkLAbkf2DSwv99a0zWELXhl3AknRNKZPGPWxIWnJ5mr2hvdlVTBkAwYHGtHjTyXGQ~LtWvQt~DY96lCsatxpws-7ctTgU0BOoiCMVBmDH0cRoqwLLNAmwBOxL29yXoxIrg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.3,
+        0.0,
+        0.0,
+        0.9,
+        0.9
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "I": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/I.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/3357/image/image.jpg?Expires=1796804878&Signature=ixke~56zZKxB-cAtNGl~FLfwGD8-IKNLDBFgpJgSXfG5YEMszxs9Gu5~Rc7oZg9s8CLAQEubpjvNZyK~wPrH2oYdbY6iuzPvOLjm~mNPi8yVffYT405qSq9DWrcp4GtDVXmXJmQlRbik9l~Fn~DcfYGSNBUiA5UuhPJXwaPr9mqVWKZeLYbJwyeuKaUgnasaUYch4rpxsq2Rga6~DUlqAj5e-lVEMC1kAQreiSZgABpqTJGW8HMeOUXc8Ub0w-Co5cSCGE3OGhegz6H~kANFbrxGT2a2f9fQxBLH6Qbl6SXlGNsU0~RPzEV1XNjF2tquNgGcMtmUb~h7Ww6uS-AWqw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.5,
+        0.8,
+        0.8,
+        0.9,
+        0.1
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "K": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/K.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/4197/image/image.jpg?Expires=1796804879&Signature=LKaiW-LSYQ-MRzip36SYJ2fUd184dlp7mK0Bq~puvJxCJYVZeYG8sWiIaXCiKjGJ7G0VjSetMRQb1jSAKGJR8NSkohCa30eUASTBtH4hTs7Q1~GnLPTSDGQ2XgWlGuK5YvlV4Dl6ht~YHsSQnik5B7lUWn9Pjl8HV~DClGgFbEENSZMH8ykkpJ~CyEef-8DGzz7s32hPXjjNzQu0qe8XMbBwzXv00KOu~s12YbdmsieS7FzUhWSoDGKSc8UwbJSrU45ZWX13S3Yfzorr64-rZIl5f2EsT~2lXOlKuVMfnhdPFJUoPKldKgugxiZgqbl-emDEg0CnVlOQZlFYz3Dl0w__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.1,
+        0.0,
+        0.0,
+        0.8,
+        0.6
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "L": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/L.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/4617/image/image.jpg?Expires=1796804880&Signature=RJDxFBkZnkfdV9PC23e~-uNpX6Kfp6kep8HBozXOuewvdDrjBnkm12QSPtAe4hsdB30NmaOZWuvyH62jPYr0BRX-aZ2zui4AtCedMUHYZOQwhiw5~d6ES-5gJ~rVfUSq5KyQDqq7X2Nv6QSjmWgG4c2IqLN1ptUQSnpZp1WJ-QWbIHdehcUWJR1KX~nxdVggBL9Bg6JVQqN0rpR2L4bFxfqdU0VwXqlRu8Dq~k0DVVR7hIWQaUTagTgX1YWamcAFUkf3ygDcwe8ik0NWgg440p8ho7YxPR2MhZWw2064o0viEIrCdUfddAQUTDGMMG51G4CZDVRnRb2~UZF3cH1YFA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.1,
+        0.0,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "M": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/M.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/5037/image/image.jpg?Expires=1796804881&Signature=jAE1G1u6aZed84Zx0uHakKtsryag2wq35wbcj~5pWl6lASTcvmIzNqPZ6lcgTdGiz-GtXsoUnevVU4GTyr1ZDW65O9cW2IkNbUoCN20nbZcDgUPCKOld-8rMeWhJNIgVuyPQpOyB01LxCsmCSQLxwGOplzS~3s6Gvc5LOBw4DPFjuWQhjPIQ8W-jqKkf3KMnSSPAlqqKAUfSgUeG8WKNq2FRdhWixgLzRJYxvd5toAbtOfRBrgM3gIypF3avbKUTzlvftKSnuLS-ijzkTS~OAazuqupK95G-s5QWX80vo42yyF-i3-EVE2Y8~KhpYHbdNQVtpQuSvuVh7RyCpVltpg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.3,
+        0.8,
+        0.9,
+        1.0,
+        1.0
+      ],
+      "touch": [
+        0,
+        1
+      ]
+    },
+    "N": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/N.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/5457/image/image.jpg?Expires=1796804881&Signature=Jp7ogFT8GRdK-KmHLBl4vunNMoyxm0oB1DcMqfHXeIRNC48cKCLdEubpG8NNJQ3NY~ICvrUx0NzhdMOxNhuspugH-TGc2~1q4EZuVz0TxcADNA19NC4338LQZ-F0zd8VEoFU3n8EtyeHRVanE~nnP9q7Wn6w-0LEZ0sTD4J0bkx6mC-FdNphtpt8TUsAW9sowPMvMwqEdK186anPCG9WkjCdH24nlTgDSk8l6ExVqZTt3q~rlvvFjO~NKGWau82OPzlBUwfqoM7X6wGGrz3KLxJHuAqS4cXImAgGQcWyRIDR8evb7JVOvME69loXDDZQlVTqn8uoaNAjBigVFv9LmQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.4,
+        0.8,
+        0.9,
+        0.9,
+        0.7
+      ],
+      "touch": [
+        0,
+        1
+      ]
+    },
+    "O": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/O.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/5874/image/image.jpg?Expires=1796804882&Signature=lT6iYSB3yiBLekOFtIiZPSj1eYn9o4BotllXSJTXH7TjyrDGa1fhLCZ3fRNXMY6ihgN9tiYj1eblFFgdm5TmQD6m7NlleP1WEotkNSnIxqJZhcizmFSmVvHHFBaBtg7-ZDTUUp5-NS5PHoMehYKS6bedlqAvVxjYkRv8m-TBRM~emyyZ01UB9jbrRAlNnvBn~9kl~u-K~Yh0n2QGJoBPi5fLWRPK1uhCp1tiDzC7l7vjtybPiXLDL~riGRJLHhIC74~SPmQDfI1sFHmlooiAGL94SJvrhRMbKJTWi5IBT~o-wBToXv~YI14TVtk2xP6~FrNuI~jsyZGcfUwmRxJ-nw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.1,
+        0.4,
+        0.4,
+        0.4,
+        0.3
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "P": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/P.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/6294/image/image.jpg?Expires=1796804888&Signature=iQ3DmgNUg5kq7SfMczoUz9QdnjJBKKbOPzpoaj3oftcmeEkwgsXPC5QpROu0r9iLLlqRSybNXXIf8qOuH4~3KtAW~NgliUEPZmGRhV40RkFoB2Y~Mtnknf97fpKbGf0BD6xoZnEgN6gl~S0C~F~UxPDH5oNlOiDGNfWKVgJ3RAUvkKV5a5rpKCy3ii2KDTSj2SPn3U1Y0KMlRdH2ONemYqzKOfx7Qp4UyX6R~tjzhFFjN9qnED3jo3OuiF7HcgSSvQcpIEnPmCnDk6kkUIPg3M77x38iV0X~ykbbj8sqzI46erO6Na-H7z~v5IaZgBs-qUm4US467GNBlCe5Uvy~pA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.3,
+        0.1,
+        0.1,
+        0.2,
+        0.2
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "Q": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/Q.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/6713/image/image.jpg?Expires=1796804889&Signature=BqH3iLrQ~EYKH6fWkerEChaBUOwBKk5kn033I6EeNL6~V~IiA7mImIYLJcEx1MCcVQFkrrnZvY6szVKhDXSutsHOUIPbXkJ1pLzt5-TL5pW9ODmjQorQsAAeeMMtxOc17ogZ~piw65BnC6Hkcn3fzZ0~DuerizpyK7Vs1vifdwuZS5baDTChzQzKkDIOWK98bPwa3ng23~uzP6C4b~7b-iwf~nqa4y8cR4v3XrPveODK42GvesAFQqLk~zL7Xg5SqYQIqlnQssZgWb7rtSH5Wk8CyLnuoap4WYSQkpkVxyk0dmgU~hmfU22AmcjLRlkjfnz5IsFmlN7NGfLdA9DvNw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.2,
+        0.0,
+        0.3,
+        0.6,
+        0.5
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "R": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/R.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/7115/image/image.jpg?Expires=1796804895&Signature=Or98b3BnHRf91idPtjMZ5k1vYcNTdFaiwTRCrZVO49GsPv8dxwbtBHMEbzzi5bqxdcH4YZWK-LLTWbrstiWfXyGiHi~S7YsXEr2vdV1AK65l3Ueb-qKCWl5H0itrVCgzpWCknd-m7mVBpD77DFsS4892spYhzXsFwS6kjapWX3JqE5pf-us0MDUAQRTXD-qKz3J0A0X0ujjUcPPNRvo8PkcZBeAGdp6BUCQHrykiMZoxDiBYvXy30WiZa~ySnzN~42ayZ-pkP0iu3eheE1v2pZz1uT~cO9nJXZl4U-ujGAeGwWl7Mee33APvEy-vO6obboyjgZMh79MOqQPaEfUAaw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.4,
+        0.1,
+        0.0,
+        0.9,
+        0.8
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "S": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/S.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/7532/image/image.jpg?Expires=1796804896&Signature=h4f6shQMz4UKx9xfUcVbHZhJuyZBeU52~qg7ga-TE1TkUiwF5I97wThAFRWO0Pv6o59FIjSxPcClpBsguI1vrRoaqKLs41xtzR38UBssvtpJVYJJ06fwW4IPB9aupa2~5IUPtz1YutIoGKpV7XK-DpoFurl08FPr7fsrWzXnhQpNyMrPaYLB4p304x9GkBL1F4aWLUlHdKAoqiEuij5mQ4gh1ju5-BHiKaDT51hC84y~b4owJabnjZfe1s0FbErpWTn1Irz-s2dGea6wUr71wInHLVFnPe66VfS0QQ0KPPURFB1FnbrTxBMYfnRGFmciBH-Vychanui1U2vDR0OVEw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.3,
+        0.8,
+        0.9,
+        0.9,
+        0.8
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "T": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/T.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/7950/image/image.jpg?Expires=1796804897&Signature=E1G7XEKs1VP5prm6Mc08t1H3gLGCTiUJxKdac6WJTOkLQTLIfHgnPcmNiJKu2UE1RfVK4ZluTfbp1OJ9vXucY2CU5DxwvHlV73TcX0SdhgyEDqYDNd97zLiwusjiCflP28DZlqwhZl9NBteSTLP8qr6r6tjWZRpL87FrmyDfpDyjFePVkPtcEPYwLkvb8~ffKmEGzS1IIvxOz7OmAxaMwpjlD7pfU3YyKzq80GxYcCtNZ-E5uCkouFcWGyrijvRTWDYX4VDtGLKJlkVwk4KHERjkGR7IPARBgtxIFCzkC34qN-Y3IlWW5AwYfSi8C~aJOlvrY7i~nZUbu9PQevXy0A__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.2,
+        0.6,
+        0.7,
+        0.7,
+        0.8
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "U": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/U.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/8368/image/image.jpg?Expires=1796804897&Signature=P1CsP0eA4fucn9SXeRvIiwhYmR7zMC08xgkui4ik0PJrZVWclbVWjOPqylEm7vj7WNGmQZr7oFxkcCjrIF37y1ecOWozPvJwt~XkyFAzPEXSp7WEMGnMQVuXw7Ep2qGyXNO3IlFNIekuaQrhvxa~7v1YHRBf~uIBXmAOeYzQkJSLeDChlxtiadgtb~MAIe8EQznihqOmDei7h1HylgKm~1Nled024~9IyTMg0vbPVpVm2GC4Ijpx4orSsPvacS4BZhJBdw0~V31tpEaN-rYOgq7Td8yakaA-KSeIdciN1redpL0j6w2~JrRsUsnlefG-y5G4AgRxnOdvKQK6SffTew__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.3,
+        0.0,
+        0.0,
+        0.8,
+        0.8
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "V": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/V.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/8787/image/image.jpg?Expires=1796804898&Signature=e83Kw84eSLUsL~7g3GpvOluAkbkVed8Q2ufknIb9wx6y944ONDrz~9DI8tsvlKi-8UwPBlSqlStnud5vDPgNSVm5GMosraNOHSPG5CaJZF8nHhU5yJlTANCM97NJW1kJusrbE-mQw6GfeCbu1PDljN3ka1yo4cz~uLueJl2ClV-03nPBJd0XuM8bqAVvDoq2AIGsnZhULnDiLkLKc2uE-XigtaaIhPkodaWzCC9Oect-m3z~6cpQOa6lZDa3~w-y4vjXnmAjv1-3f4v6ZIqiwydt04xqzJbJCgy8fqtvOYf7bclwSxsdqOP8UK0oJa9Bk9gSaSFwgYgVJWzfCjpncg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.4,
+        0.0,
+        0.1,
+        0.7,
+        0.6
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "W": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/W.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/9205/image/image.jpg?Expires=1796804899&Signature=jOWyNA~3PImA-r1APkk2kOlBm5mP3geMwKIU1cGxOUlAOG6cTrYQj1IXzosZV~ylvNoGBidRYGyJMrwwNzgZAg0n07bfUzBSOJoEenQSl-R5qyQOegTPNxG-qYck34pfIhn8CWtz7HDS4shQemUGWTRJ2gqp1pjiI5JBMFJcafXxjGUDjqV7ZJNKOWX0AS9NRYfn3qT1AaHAiFOT7giza2mDA1~I2m8zeAIP1ibdYzx6dO-mPHRhMYz9D0ONcrZn-o1INQCGe~jf1Q-GMu6blOG4uR57tfntXyBJkqFEoR01~Bbj82w-95MZER5oztQG3ML0NCAyk9Ck3b73--KPBA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.5,
+        0.0,
+        0.1,
+        0.1,
+        0.8
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    },
+    "X": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/X.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/9623/image/image.jpg?Expires=1796804899&Signature=k2iYB28FVbNVEllm2zQTb7NtQd-EYKB0IKZQXYEpAEGBMAdrq7MAF78kg37k6W~e1nuQK3Q8-Zqzb6qAsP1Uwhg-1DgYLJTYGHZTa~QqvYkBQecIU6SKnLYvCre3e9tX1kNYJh31fA5RFFWg8-lew-aRSw3vSI8UwTaimdPuPNLlXD35bMNr60WoIhX3kB0fWxRkTAmWv3ov04Ej4jzYM2Zwzo7TgxV~4IHm~segrijgtq2Y-hF4zxSLn9lv4lY8QzLUqXYZgxZYKcxT0hqVQWA6x6Xsk9BPpIhRRQVANf-v-zaKSY4N2R9SEU7GEh80rvSoPl5tn5b6Cwb13Fe3mA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.4,
+        0.3,
+        0.8,
+        0.6,
+        0.5
+      ],
+      "touch": [
+        0,
+        1
+      ]
+    },
+    "Y": {
+      "ok": true,
+      "image": "/home/fisal/video2glove/videos/alphabet_src/Y.jpg",
+      "src": "https://datasets-server.huggingface.co/cached-assets/Marxulia/asl_sign_languages_alphabets_v03/--/1adf43b2d31eb9d7aea5855edaeac0231d8a2757/--/default/train/10041/image/image.jpg?Expires=1796804900&Signature=ezT9N5wb7qk3wSNqJ3zEbak7BhaDnaMdMNII1e9fchTXLHpSKFzpcdjzqHCUiq562V2xqR6DlM4esmUamoZMmiKCONHF5lJIwa7dHwEnh9Z0zpx50VSw4PcSRkCwqeTJWe8EHfoC8aoASS~48BipqhXVQlJF-S9dLaXvkCiX~XxDHtAZZ5paDy64RMI3tA3oIEcSYL6JGDSL4Yqs6foqTVwN9kkCfLKVZIiTMW1W0K42urlBrnQfgVKRPeC63j9x7QtBjlTL6MV4Vx306vS3jgLc5k0XeFyr~mV4U0vGQh7LDXQHBigj7jyLqBDyvnvncH3Qu1IFrQQxU2gxJcabEQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "side": "Left",
+      "flex": [
+        0.0,
+        0.7,
+        0.7,
+        0.8,
+        0.1
+      ],
+      "touch": [
+        0,
+        0
+      ]
+    }
+  }
+}

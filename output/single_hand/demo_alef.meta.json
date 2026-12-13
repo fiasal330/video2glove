@@ -1,0 +1,16 @@
+{
+  "source": "/tmp/hand2.avi",
+  "label": "alef",
+  "person_id": 0,
+  "gesture_id": 0,
+  "frames": 100,
+  "hand": "any",
+  "calibration": "/home/fisal/video2glove/calibration/a3_stats.json",
+  "detected_frames": 45,
+  "total_frames": 45,
+  "flex_invert": false,
+  "gyro_gain": 1.0,
+  "match_alpha": 1.0,
+  "seed": 0,
+  "output": 0
+}
