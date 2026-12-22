@@ -1,6 +1,7 @@
 """Generate MediaPipe overlay demo videos for the English ASL alphabet.
 
-Target letters: A-I and K-Y (24 static letters; J and Z are dynamic, so skipped).
+Target letters: A-I and K-Y (24 static letters; J and Z are dynamic, so skipped
+unless --dynamic is passed, which uses videos/dynamic_letters/letter_[JZ]_en.mp4).
 
 For every external letter photo in ``videos/alphabet_src/<L>.jpg`` we:
 
@@ -20,8 +21,9 @@ Outputs (defaults):
     output/single_hand/alphabet_demo.mp4            labeled reel (all letters)
 
 Usage:
-    ./v2g videos                 # all letters
+    ./v2g videos                 # all 24 static letters
     ./v2g videos --letters ABLY  # a subset
+    python make_alphabet_videos.py --dynamic --letters JZ  # dynamic J/Z overlay
 """
 
 from __future__ import annotations
@@ -38,6 +40,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 TARGET = [c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c not in ("J", "Z")]  # 24
+DYNAMIC_TARGET = ("J", "Z")
+DYNAMIC_DIR = ROOT / "videos/dynamic_letters"
 W, H = 640, 480
 BG = (245, 245, 245)
 
@@ -108,7 +112,8 @@ def _run_overlay(letter: str, clip: Path, work: Path, calib: Path,
     return overlay
 
 
-def _badge(frame: np.ndarray, letter: str, idx: int, total: int) -> None:
+def _badge(frame: np.ndarray, letter: str, idx: int, total: int,
+           caption: str = "ASL static letter") -> None:
     """Draw a translucent letter badge + caption on an overlay frame."""
     pad = 14
     box_w, box_h = 150, 64
@@ -119,7 +124,7 @@ def _badge(frame: np.ndarray, letter: str, idx: int, total: int) -> None:
                 cv2.FONT_HERSHEY_SIMPLEX, 1.9, (80, 255, 120), 4, cv2.LINE_AA)
     cv2.putText(frame, f"{idx}/{total}", (pad + 92, pad + 32),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
-    cv2.putText(frame, "ASL static letter", (pad + 92, pad + 52),
+    cv2.putText(frame, caption, (pad + 92, pad + 52),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.45, (200, 200, 200), 1, cv2.LINE_AA)
     cv2.putText(frame, "MediaPipe Hands - 21 landmarks/frame",
                 (pad, H - pad), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (30, 30, 30), 2, cv2.LINE_AA)
@@ -200,8 +205,10 @@ def _clip_ok(path: Path, frames: int) -> bool:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--letters", default="".join(TARGET),
-                    help="subset of letters to render (default: all 24)")
+    ap.add_argument("--letters", default=None,
+                    help="subset of letters to render (default: all 24 static, or 26 with --dynamic)")
+    ap.add_argument("--dynamic", action="store_true",
+                    help="allow dynamic J/Z from videos/dynamic_letters/")
     ap.add_argument("--frames", type=int, default=48, help="frames per letter")
     ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--src", default=str(ROOT / "videos/alphabet_src"))
@@ -212,10 +219,13 @@ def main(argv=None) -> int:
     ap.add_argument("--skip-existing", action="store_true")
     args = ap.parse_args(argv)
 
+    allowed = set(TARGET) | (set(DYNAMIC_TARGET) if args.dynamic else set())
+    letters_arg = ("".join(TARGET) + "".join(DYNAMIC_TARGET) if args.dynamic
+                   else "".join(TARGET)) if args.letters is None else args.letters
     letters: list[str] = []
-    for c in args.letters.upper():
-        if c not in TARGET:
-            print(f"ignoring {c!r} (not a static target letter)", file=sys.stderr)
+    for c in letters_arg.upper():
+        if c not in allowed:
+            print(f"ignoring {c!r} (not a target letter)", file=sys.stderr)
         elif c not in letters:
             letters.append(c)
     if not letters:
@@ -238,30 +248,39 @@ def main(argv=None) -> int:
     work = Path(tempfile.mkdtemp(prefix="v2g_videos_"))
     try:
         for i, letter in enumerate(letters, 1):
-            src = src_dir / f"{letter}.jpg"
+            dynamic = args.dynamic and letter in DYNAMIC_TARGET
+            src = DYNAMIC_DIR / f"letter_{letter}_en.mp4" if dynamic else src_dir / f"{letter}.jpg"
             target = out_dir / f"{letter}.mp4"
             if not src.exists():
                 print(f"[{i}/{len(letters)}] {letter}: missing {src}, skip")
                 continue
-            if args.skip_existing and target.exists():
-                if _clip_ok(target, args.frames):
-                    print(f"[{i}/{len(letters)}] {letter}: exists")
-                    done.append(target)
-                    done_labels.append(letter)
+            if args.skip_existing and target.exists() and (dynamic or _clip_ok(target, args.frames)):
+                print(f"[{i}/{len(letters)}] {letter}: exists")
+                done.append(target)
+                done_labels.append(letter)
+                continue
+            if dynamic:
+                print(f"[{i}/{len(letters)}] {letter}: dynamic video + MediaPipe overlay")
+                try:
+                    overlay = _run_overlay(letter, src, work, calib, args.frames, args.fps)
+                except Exception as exc:
+                    print(f"    failed: {exc}")
                     continue
-                print(f"[{i}/{len(letters)}] {letter}: existing clip invalid, re-rendering")
-            print(f"[{i}/{len(letters)}] {letter}: animating + MediaPipe overlay")
-            img = cv2.imread(str(src), cv2.IMREAD_COLOR)
-            if img is None:
-                print(f"    cannot read {src}")
-                continue
-            clip = work / f"{letter}_src.mp4"
-            try:
-                _make_clip(img, clip, args.frames, args.fps)
-                overlay = _run_overlay(letter, clip, work, calib, args.frames, args.fps)
-            except Exception as exc:
-                print(f"    failed: {exc}")
-                continue
+            else:
+                if args.skip_existing:
+                    print(f"[{i}/{len(letters)}] {letter}: existing clip invalid, re-rendering")
+                print(f"[{i}/{len(letters)}] {letter}: animating + MediaPipe overlay")
+                img = cv2.imread(str(src), cv2.IMREAD_COLOR)
+                if img is None:
+                    print(f"    cannot read {src}")
+                    continue
+                clip = work / f"{letter}_src.mp4"
+                try:
+                    _make_clip(img, clip, args.frames, args.fps)
+                    overlay = _run_overlay(letter, clip, work, calib, args.frames, args.fps)
+                except Exception as exc:
+                    print(f"    failed: {exc}")
+                    continue
             shutil.copyfile(overlay, target)
             done.append(target)
             done_labels.append(letter)
@@ -276,8 +295,12 @@ def main(argv=None) -> int:
             title = work / "title.mp4"
             _title_card(int(args.fps * 2), args.fps, title, letters)
             parts = [title] + done
-            badges = [None] + [(L, k, len(done_labels))
-                               for k, L in enumerate(done_labels, 1)]
+            badges = [None] + [
+                (L, k, len(done_labels),
+                 "ASL dynamic letter" if (args.dynamic and L in DYNAMIC_TARGET)
+                 else "ASL static letter")
+                for k, L in enumerate(done_labels, 1)
+            ]
             _stitch(parts, reel, args.fps, badges)
             print(f"\nreel -> {reel}  ({len(done)} letters)")
     finally:

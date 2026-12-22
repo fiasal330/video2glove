@@ -38,6 +38,9 @@ x̂ = normalize(INDEX_MCP − WRIST)
 R = [x̂ ŷ ẑ]                  # body axes in camera/world space
 ```
 
+For `side == 'Left'`, the palm normal `ẑ` is mirrored so equivalent left/right
+poses give consistent gravity projections (`core.hand_frame(points, side)`).
+
 `R` → quaternion `(w,x,y,z)`. Before use, quaternions are **low-pass filtered**
 with a Savitzky–Golay filter and sign-continuity fixed (`core.smooth_quats`),
 which reduces landmark jitter that would otherwise explode when differentiated
@@ -45,11 +48,16 @@ for the gyro.
 
 ## 2. Landmarks → flex and touch
 
-**Flex.** Bend angle between `(mid−base)` and `(tip−mid)` per finger;
+**Flex.** Multi-joint curl: average the bend angles over 2–3 adjacent joint
+chains per finger (`core.FINGER_CHAINS`, `core.finger_curl_deg`):
+
+- F1–F4: `MCP→PIP→TIP` and `PIP→DIP→TIP`
+- F0 (thumb): `CMC→MCP→IP`, `MCP→IP→TIP`, and `CMC→MCP→TIP` proxy
+
 `0°` straight → `170°` fully curled:
 
 ```
-curl_norm = clip(angle / 170, 0, 1)
+curl_norm = clip(mean_angle / 170, 0, 1)
 ```
 
 Default mapping to the real glove scale is linear per finger (`core.map_flex`):
@@ -82,21 +90,16 @@ g_world   = [0, 0, −9.81]        # downward
 accel_body = Rᵀ · g_world        # gravity in hand axes, |a| stays 9.81
 ```
 
-### One fixed mounting rotation (not per clip)
+### Mounting rotation
 
-The camera axis convention differs from how the real glove's IMU is mounted. We
-correct it with **one rotation calibrated once** (`accel_align_quat` in
-`calibration/a3_stats.json`) and apply it to every clip (`core.align_accel_fixed`).
-This is a rotation, so gravity magnitude is preserved.
+`calibration/a3_stats.json` sets `accel_align_quat: null` by default, so
+`core.align_accel_fixed` applies the identity rotation. A previous quaternion
+estimated from the dataset mean accelerometer vector was removed because it mixed
+all letters and was not a valid mounting calibration.
 
-> This deliberately replaces the old per-clip "rotate each clip's mean to the
-> real mean" step. For moving signs the per-clip mean is dominated by motion, so
-> fitting it would erase real differences. A fixed rotation keeps each clip's
-> own dynamics.
-
-`build_calibration.py` derives the fixed quaternion by aligning the canonical
-gravity direction to the dataset's mean accelerometer direction. You may replace
-it with a rotation measured from a static flat-hand pose; it is stored once.
+If you record a paired static flat-hand pose with the real glove, measure the
+rotation once and pass `--accel-align-quat W X Y Z` to `build_calibration.py` or
+set it directly in `calibration/a3_stats.json`.
 
 ## 4. Motion acceleration (gravity **+** movement)
 
@@ -174,13 +177,12 @@ possible future work; without it, a tilted camera tilts the gravity vector.
 statistics**, so it is for checking "how close can I get", not for creating new
 data. For generation keep the default **0**.
 
-## 10. Validation (train synthetic → test real)
+## 10. Validation (real data only)
 
-`./v2g validate --train <synthetic.csv> --test <real.csv>` trains a
-dependency-free nearest-centroid classifier on synthetic features, reports
-synthetic-holdout accuracy, real-test accuracy, and the **gap**. This is a
-sanity check that tells you which approximation matters most; use it before
-trusting generated data.
+`./v2g validate --all --runs 10` evaluates shrinkage LDA / kNN / nearest-centroid
+on real glove datasets (E1 ASL, SignBridge, A3 ArSL) with all scalers fit on the
+train split only and group splits by real subject/session/person. Synthetic
+holdout accuracy is not reported; results go to `output/REAL_VALIDATION.md`.
 
 ---
 

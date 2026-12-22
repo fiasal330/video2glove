@@ -47,7 +47,7 @@ def make_hand(curl: float, wrist_rot: np.ndarray) -> np.ndarray:
     return pts @ wrist_rot.T
 
 
-def build_feature_track(n=60):
+def build_feature_track(n=60, side="Right"):
     from scipy.spatial.transform import Rotation
 
     quats, flex, touch, times = [], [], [], []
@@ -57,18 +57,16 @@ def build_feature_track(n=60):
         # slowly rotate wrist
         R = Rotation.from_euler("xyz", [20 * u, 10 * u, 30 * u], degrees=True).as_matrix()
         pts = make_hand(curl, R)
-        Rf = core.hand_frame(pts)
+        Rf = core.hand_frame(pts, side=side)
         quats.append(core.quat_from_matrix(Rf))
-        flex.append([
-            min(1.0, core.curl_angle_deg(pts, core.FINGER_JOINTS[f]) / core.MAX_CURL_DEG)
-            for f in core.FLEX_ORDER
-        ])
+        flex.append([core.finger_curl_norm(pts, f) for f in core.FLEX_ORDER])
         touch.append([core.touch_from_distance(pts, core.INDEX_TIP),
                       core.touch_from_distance(pts, core.MIDDLE_TIP)])
         times.append(i / 30.0)
     return FrameFeatures(
         quats=np.array(quats), flex_norm=np.array(flex), touch=np.array(touch, float),
         times=np.array(times), fps=30.0, valid=np.ones(n, bool),
+        meta={"side": side},
     )
 
 
@@ -110,13 +108,88 @@ def main() -> int:
     print("  gyro std  :", [round(float(df[g].std()), 3) for g in core.A3_GYRO])
     print("  touch sums:", int(df.Index_Touch.sum()), int(df.Middle_Touch.sum()))
 
+    _test_flex_multijoint()
+    _test_handedness()
     _test_dual(calib)
     return 0
 
 
+def _test_flex_multijoint() -> None:
+    for curl in (0.0, 0.3, 0.6, 1.0):
+        pts = make_hand(curl, np.eye(3))
+        for f in core.FLEX_ORDER:
+            deg = core.finger_curl_deg(pts, core.FINGER_CHAINS[f], f)
+            assert 0.0 <= deg <= 180.0, f"{f} curl angle out of range: {deg}"
+            norm = core.finger_curl_norm(pts, f)
+            assert 0.0 <= norm <= 1.0, f"{f} curl norm out of range: {norm}"
+
+    open_pts = make_hand(0.0, np.eye(3))
+    bent_pts = make_hand(0.6, np.eye(3))
+    for f in core.FLEX_ORDER[1:]:
+        assert core.finger_curl_deg(open_pts, core.FINGER_CHAINS[f], f) < 1.0
+        multi = core.finger_curl_deg(bent_pts, core.FINGER_CHAINS[f], f)
+        legacy = core.curl_angle_deg(bent_pts, core.FINGER_JOINTS[f])
+        assert multi > legacy + 30.0, f"{f} multi-joint curl did not add distal bend"
+    assert (core.finger_curl_deg(make_hand(1.0, np.eye(3)),
+                                 core.FINGER_CHAINS["F0"], "F0")
+            > core.finger_curl_deg(open_pts, core.FINGER_CHAINS["F0"], "F0") + 50.0)
+
+    feat = build_feature_track(60)
+    assert np.isfinite(feat.flex_norm).all()
+    assert ((0.0 <= feat.flex_norm) & (feat.flex_norm <= 1.0)).all()
+    assert np.ptp(feat.flex_norm, axis=0).min() > 0.1, "flex track should vary"
+    print("PASS: multi-joint flex OK")
+
+
+def _test_handedness() -> None:
+    from types import SimpleNamespace
+
+    from scipy.spatial.transform import Rotation
+
+    from src.extract import _features_from_landmarks
+
+    right = make_hand(0.6, np.eye(3))
+    left = right.copy()
+    left[:, 0] *= -1.0
+    g_right = core.gravity_accel(core.hand_frame(right, side="Right"))
+    g_left = core.gravity_accel(core.hand_frame(left, side="Left"))
+    g_uncorrected = core.gravity_accel(core.hand_frame(left))
+    assert np.allclose(g_left, g_right, atol=1e-6), "mirrored hands disagree on gravity"
+    assert np.dot(g_uncorrected, g_right) < 0, "uncorrected left hand should flip gravity"
+
+    tilt = Rotation.from_euler("xyz", [25, 15, 30], degrees=True).as_matrix()
+    right = make_hand(0.6, tilt)
+    left = right.copy()
+    left[:, 0] *= -1.0
+    g_right = core.gravity_accel(core.hand_frame(right, side="Right"))
+    g_left = core.gravity_accel(core.hand_frame(left, side="Left"))
+    g_uncorrected = core.gravity_accel(core.hand_frame(left))
+    assert g_left[2] * g_right[2] > 0, "palm-normal gravity sign flipped for left hand"
+    assert g_uncorrected[2] * g_right[2] < 0, "expected raw palm-normal flip"
+    assert np.dot(g_left, g_right) > 0, "mirrored gravity directions inconsistent"
+
+    def as_lms(pts):
+        return SimpleNamespace(
+            landmark=[SimpleNamespace(x=p[0] / 1000.0 + 0.5,
+                                      y=p[1] / 1000.0 + 0.5,
+                                      z=p[2] / 1000.0) for p in pts]
+        )
+
+    q_right, _, _, _ = _features_from_landmarks(as_lms(right), 1000, 1000,
+                                                side="Right")
+    q_left, _, _, _ = _features_from_landmarks(as_lms(left), 1000, 1000,
+                                               side="Left")
+    q_right = np.asarray(q_right, dtype=float)
+    q_left = np.asarray(q_left, dtype=float)
+    g_r = core.gravity_accel(Rotation.from_quat(q_right[[1, 2, 3, 0]]).as_matrix())
+    g_l = core.gravity_accel(Rotation.from_quat(q_left[[1, 2, 3, 0]]).as_matrix())
+    assert g_r[2] * g_l[2] > 0 and np.dot(g_r, g_l) > 0, "extract side not canonicalised"
+    print("PASS: handedness consistency OK")
+
+
 def _test_dual(calib) -> None:
-    right = build_feature_track(50)
-    left = build_feature_track(50)
+    right = build_feature_track(50, side="Right")
+    left = build_feature_track(50, side="Left")
     multi = MultiHandFeatures(
         hands={"Right": right, "Left": left}, times=right.times,
         fps=30.0, detected={"Right": 50, "Left": 50},

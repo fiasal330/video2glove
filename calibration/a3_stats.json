@@ -1,6 +1,6 @@
 {
   "dataset": "A3-ArSL-GP-Codes",
-  "source_csv": "/home/fisal/sign_language_glove_Data_sets/arabic/03_ArSL-Glove-GraduationProject-GP-Codes/normalized_dataset.csv",
+  "source_csv": "arabic/03_ArSL-Glove-GraduationProject-GP-Codes/normalized_dataset.csv",
   "rows": 29000,
   "classes": 29,
   "channels": {
@@ -114,12 +114,7 @@
     -0.5144234375282758,
     0.5406559115831381
   ],
-  "accel_align_quat": [
-    0.6831456376986917,
-    0.04639676397703844,
-    0.7288068180153825,
-    0.0
-  ],
+  "accel_align_quat": null,
   "gyro_gain_fixed": 0.3,
   "linear_accel_gain": 0.15,
   "flex_curves": {},

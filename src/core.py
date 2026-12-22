@@ -19,13 +19,21 @@ MIDDLE_MCP, MIDDLE_PIP, MIDDLE_DIP, MIDDLE_TIP = 9, 10, 11, 12
 RING_MCP, RING_PIP, RING_DIP, RING_TIP = 13, 14, 15, 16
 PINKY_MCP, PINKY_PIP, PINKY_DIP, PINKY_TIP = 17, 18, 19, 20
 
-# finger -> (base, mid, tip) used to measure curl
+# finger -> (base, mid, tip) used to measure curl (legacy 1-angle form)
 FINGER_JOINTS = {
     "F0": (THUMB_CMC, THUMB_MCP, THUMB_TIP),
     "F1": (INDEX_MCP, INDEX_PIP, INDEX_TIP),
     "F2": (MIDDLE_MCP, MIDDLE_PIP, MIDDLE_TIP),
     "F3": (RING_MCP, RING_PIP, RING_TIP),
     "F4": (PINKY_MCP, PINKY_PIP, PINKY_TIP),
+}
+# Multi-joint chains for curl: average 2-3 segment bends per finger.
+FINGER_CHAINS = {
+    "F0": (THUMB_CMC, THUMB_MCP, THUMB_IP, THUMB_TIP),      # CMC-MCP-IP + MCP-IP-TIP (+ proxy)
+    "F1": (INDEX_MCP, INDEX_PIP, INDEX_DIP, INDEX_TIP),
+    "F2": (MIDDLE_MCP, MIDDLE_PIP, MIDDLE_DIP, MIDDLE_TIP),
+    "F3": (RING_MCP, RING_PIP, RING_DIP, RING_TIP),
+    "F4": (PINKY_MCP, PINKY_PIP, PINKY_DIP, PINKY_TIP),
 }
 FLEX_ORDER = ["F0", "F1", "F2", "F3", "F4"]
 
@@ -147,10 +155,44 @@ def curl_angle_deg(points: np.ndarray, joints: tuple[int, int, int]) -> float:
     return angle_between(v1, v2)
 
 
-def hand_frame(points: np.ndarray) -> np.ndarray:
+def _three_point_angle(points: np.ndarray, a: int, b: int, c: int) -> float:
+    """Bend at joint b between segments a->b and b->c (0 = straight)."""
+    return angle_between(points[b] - points[a], points[c] - points[b])
+
+
+def finger_curl_deg(points: np.ndarray, chain: tuple[int, int, int, int], name: str = "") -> float:
+    """Average multi-joint curl (deg) over a 4-landmark finger chain.
+
+    Fingers: mean of bend at PIP (MCP,PIP,TIP) and DIP (PIP,DIP,TIP).
+    Thumb: mean of (CMC,MCP,IP), (MCP,IP,TIP) and a CMC,MCP,TIP proxy.
+    """
+    a, b, c, d = chain
+    if name == "F0":
+        bends = [
+            _three_point_angle(points, a, b, c),
+            _three_point_angle(points, b, c, d),
+            _three_point_angle(points, a, b, d),
+        ]
+    else:
+        bends = [
+            _three_point_angle(points, a, b, d),
+            _three_point_angle(points, b, c, d),
+        ]
+    return float(np.mean(bends))
+
+
+def finger_curl_norm(points: np.ndarray, name: str) -> float:
+    """Normalised 0..1 multi-joint curl for one finger."""
+    return float(np.clip(finger_curl_deg(points, FINGER_CHAINS[name], name) / MAX_CURL_DEG,
+                         0.0, 1.0))
+
+
+def hand_frame(points: np.ndarray, side: str | None = None) -> np.ndarray:
     """Build an orthonormal body->camera rotation matrix from landmarks.
 
     points: (21, 3) array in a consistent (pixel-like) space.
+    side: "Right"/"Left" (MediaPipe label). Left hands are mirrored so
+    equivalent poses yield consistent body axes and gravity projection.
     Returns R (3x3) whose columns are the body axes expressed in camera space.
     """
     origin = points[WRIST]
@@ -158,6 +200,8 @@ def hand_frame(points: np.ndarray) -> np.ndarray:
     vy = points[PINKY_MCP] - origin          # points toward pinky
     x_hat = _unit(vx)
     z_hat = _unit(np.cross(vx, vy))          # palm normal
+    if side == "Left":
+        z_hat = -z_hat
     y_hat = _unit(np.cross(z_hat, x_hat))
     z_hat = _unit(np.cross(x_hat, y_hat))    # re-orthogonalise
     return np.column_stack([x_hat, y_hat, z_hat])
@@ -294,17 +338,6 @@ def smooth_quats(quats: np.ndarray) -> np.ndarray:
     n = np.linalg.norm(q, axis=1, keepdims=True)
     n[n < 1e-9] = 1.0
     return q / n
-
-
-def scale_gyro_to_real(gyro: np.ndarray, calib: Calibration) -> np.ndarray:
-    """Deprecated per-clip scaler (kept for reference). Prefer fixed gain."""
-    out = gyro.copy()
-    for i, name in enumerate(A3_GYRO):
-        s = gyro[:, i].std()
-        r = calib.gyro_std(name)
-        if s > 1e-6 and r > 1e-9:
-            out[:, i] *= r / s
-    return out
 
 
 def resample(features: np.ndarray, n_frames: int) -> np.ndarray:

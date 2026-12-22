@@ -1,6 +1,6 @@
 {
   "dataset": "SignBridge-ASL-FlexIMU static_signs",
-  "source_csv": "/home/fisal/sign_language_glove_Data_sets/english/03_SignBridge-ASL-FlexIMU/SignBridge/static_signs.csv",
+  "source_csv": "english/03_SignBridge-ASL-FlexIMU/SignBridge/static_signs.csv",
   "rows": 16800,
   "labels": [
     "A",

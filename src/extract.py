@@ -105,7 +105,7 @@ def _iter_frames(source, seconds: float | None):
         cap.release()
 
 
-def _features_from_landmarks(lms, w: int, h: int, world_lms=None):
+def _features_from_landmarks(lms, w: int, h: int, world_lms=None, side=None):
     """Return (quat4, flex5, touch2, wrist3) for one MediaPipe hand.
 
     Orientation and finger geometry use metric *world* landmarks when available
@@ -118,12 +118,9 @@ def _features_from_landmarks(lms, w: int, h: int, world_lms=None):
         wpts = np.array([[p.x, p.y, p.z] for p in world_lms.landmark], dtype=float)
         if np.isfinite(wpts).all():
             pts = wpts
-    R = core.hand_frame(pts)
+    R = core.hand_frame(pts, side=side)
     quat = list(core.quat_from_matrix(R))
-    curls = [
-        np.clip(core.curl_angle_deg(pts, core.FINGER_JOINTS[name]) / core.MAX_CURL_DEG, 0.0, 1.0)
-        for name in core.FLEX_ORDER
-    ]
+    curls = [core.finger_curl_norm(pts, name) for name in core.FLEX_ORDER]
     touch = [
         core.touch_from_distance(pts, core.INDEX_TIP),
         core.touch_from_distance(pts, core.MIDDLE_TIP),
@@ -186,7 +183,7 @@ def extract_hands(
                 else:
                     seen[side] += 1
                     quat, curls, touch, wrist = _features_from_landmarks(
-                        lms, w, h, world_lms=world_map.get(side))
+                        lms, w, h, world_lms=world_map.get(side), side=side)
                     data[side]["quats"].append(quat)
                     data[side]["flex"].append(curls)
                     data[side]["touch"].append(touch)
@@ -298,7 +295,7 @@ def extract_one_image(bgr, model_complexity: int = 1,
     else:
         side = "Unknown"
         lms = result.multi_hand_landmarks[0]
-    quat, curls, touch, wrist = _features_from_landmarks(lms, w, h)
+    quat, curls, touch, wrist = _features_from_landmarks(lms, w, h, side=side)
     return {"quat": quat, "flex": curls, "touch": touch, "wrist": wrist, "side": side}
 
 

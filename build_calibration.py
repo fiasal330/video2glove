@@ -12,7 +12,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.spatial.transform import Rotation
 
 A3_DEFAULT = Path.home() / "sign_language_glove_Data_sets/arabic/03_ArSL-Glove-GraduationProject-GP-Codes/normalized_dataset.csv"
 
@@ -35,6 +34,8 @@ def main() -> None:
     ap.add_argument("--flex-samples", default=None,
                     help="optional CSV with curl_norm,F0..F4 to fit non-linear flex curves")
     ap.add_argument("--flex-degree", type=int, default=2)
+    ap.add_argument("--accel-align-quat", type=float, nargs=4, metavar=("W", "X", "Y", "Z"),
+                    default=None, help="optional measured static mounting rotation (identity if omitted)")
     args = ap.parse_args()
 
     df = pd.read_csv(args.csv, encoding="utf-8-sig")
@@ -53,15 +54,7 @@ def main() -> None:
 
     accel_mean = [channels[c]["mean"] for c in ["Accel_x", "Accel_y", "Accel_z"]]
 
-    # ONE fixed mounting rotation: align canonical gravity direction to real mean.
-    # Applied to every clip; does NOT re-fit per clip. Identity if degenerate.
-    accel_align_quat = None
-    tgt = np.array(accel_mean, dtype=float)
-    if np.linalg.norm(tgt) > 1e-6:
-        src = np.array([0.0, 0.0, -1.0])
-        rot, _ = Rotation.align_vectors(src[None, :], tgt[None, :] / np.linalg.norm(tgt))
-        q = rot.as_quat()  # x,y,z,w
-        accel_align_quat = [float(q[3]), float(q[0]), float(q[1]), float(q[2])]
+    accel_align_quat = list(args.accel_align_quat) if args.accel_align_quat else None
 
     # optional non-linear flex curves (curl_norm -> raw flex), one poly per finger
     flex_curves = {}
@@ -99,7 +92,7 @@ def main() -> None:
         "classes": int(df["Gesture_label"].nunique()),
         "channels": channels,
         "accel_mean": accel_mean,
-        "accel_align_quat": accel_align_quat,   # fixed (w,x,y,z), or None
+        "accel_align_quat": accel_align_quat,
         "gyro_gain_fixed": float(args.gyro_gain_fixed),
         "linear_accel_gain": float(args.linear_gain),
         "flex_curves": flex_curves,             # optional non-linear mapping

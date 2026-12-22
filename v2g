@@ -1,20 +1,30 @@
 #!/usr/bin/env bash
-# Thin launcher that always uses the Python 3.12 venv (.venv312).
+# Thin launcher that prefers .venv312, then .venv, then system python3.
 #
 #   ./v2g gen   --input videos/alef.mp4 --label alef --person 0 --plot
 #   ./v2g gen   --input clip.mp4 --dual --label "hi"        (10 flex + 2 IMU)
 #   ./v2g compare --syn output/single_hand/x.csv --label alef
 #   ./v2g calibrate
 #   ./v2g alphabet                (English A-I,K-Y, from external photos)
+#   ./v2g multi-person            (multiple source photos per letter, A-Z)
+#   ./v2g dynamic                 (dynamic J/Z from real videos)
 #   ./v2g videos                  (MediaPipe overlay demo clips + reel)
 #   ./v2g signbridge --syn output/single_hand/english_alphabet_single_hand.csv
 #   ./v2g cmp-sb --syn output/single_hand/english_alphabet_signbridge.csv --real <static_signs.csv>
-#   ./v2g validate --train output/single_hand/english_alphabet_single_hand.csv
+#   ./v2g validate --all --runs 10
 #   ./v2g test
 #   ./v2g --help
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PY="$DIR/.venv312/bin/python"
+if [ -n "${V2G_PYTHON:-}" ]; then
+  PY="$V2G_PYTHON"
+elif [ -x "$DIR/.venv312/bin/python" ]; then
+  PY="$DIR/.venv312/bin/python"
+elif [ -x "$DIR/.venv/bin/python" ]; then
+  PY="$DIR/.venv/bin/python"
+else
+  PY="python3"
+fi
 export PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}"
 
 sub="${1:-gen}"
@@ -29,6 +39,10 @@ case "$sub" in
     exec "$PY" "$DIR/build_calibration.py" "$@" ;;
   alphabet|abc)
     exec "$PY" "$DIR/make_alphabet_dataset.py" "$@" ;;
+  multi-person|multi|mp)
+    exec "$PY" "$DIR/make_multi_person_alphabet.py" "$@" ;;
+  dynamic|jz)
+    exec "$PY" "$DIR/make_dynamic_letters.py" "$@" ;;
   videos|vid)
     exec "$PY" "$DIR/make_alphabet_videos.py" "$@" ;;
   validate|val)
