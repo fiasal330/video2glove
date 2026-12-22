@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+ENV/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Large/local model assets (download separately)
+models/*.task
+models/*.tflite
+
+# Generated media / datasets (local only)
+videos/alphabet_src/*.jpg
+videos/alphabet_src/*.png
+videos/dynamic_letters/*.mp4
+!videos/dynamic_letters/letter_J_en.mp4
+!videos/dynamic_letters/letter_Z_en.mp4
+videos/dynamic_letters/*.mov
+
+# Pipeline outputs
+output/**/*.mp4
+output/**/*.png
+output/**/*.csv
+output/**/*.meta.json
+output/**/*.json
+!output/validation_results.json
+output/QA_REPORT.md
+
+# Keep folder markers
+!**/.gitkeep

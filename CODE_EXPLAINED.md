@@ -17,14 +17,15 @@ video2glove/
 │   └── video2glove.py      # command-line interface, per-video / batch driver
 ├── build_calibration.py    # real dataset -> calibration/a3_stats.json (fixed params)
 ├── make_alphabet_dataset.py# external ASL photos -> English alphabet CSV (A-Y)
+├── make_multi_person_alphabet.py # multiple source photos per letter -> A-Z CSV
+├── make_dynamic_letters.py # dynamic J/Z videos -> A3 CSV
 ├── compare.py              # synthetic vs real statistics report
-├── validate.py             # train-on-synthetic / test-on-real accuracy gap
+├── validate.py             # real-data grouped validation
 ├── build_signbridge_calibration.py  # SignBridge real stats
 ├── to_signbridge.py        # A3 CSV -> SignBridge raw format/units
 ├── compare_signbridge.py   # direct SignBridge-vs-SignBridge comparison
 ├── tests/test_pipeline.py  # single + dual self-test (./v2g test)
 ├── calibration/a3_stats.json
-├── models/hand_landmarker.task
 ├── output/
 │   ├── single_hand/        # A3 27-column CSVs (default single-hand mode)
 │   └── dual_hand/          # 33-column CSVs (--dual mode)
@@ -110,8 +111,9 @@ video2glove/
 * Reads the real `normalized_dataset.csv`, computes per-channel and per-label
   statistics, the mean accelerometer vector and label→`Output` map.
 * Writes the **fixed** parameters used for all clips: `accel_align_quat`
-  (one mounting rotation), `gyro_gain_fixed` (default 0.3), `linear_accel_gain`
-  (default 0.15), and optional `flex_curves` (fit with `--flex-samples CSV`).
+  (`null` unless measured and supplied via `--accel-align-quat`),
+  `gyro_gain_fixed` (default 0.3), `linear_accel_gain` (default 0.15), and
+  optional `flex_curves` (fit with `--flex-samples CSV`).
 * Options: `--gyro-gain-fixed`, `--linear-gain`, `--flex-samples`, `--flex-degree`.
 
 ### `make_alphabet_dataset.py`
@@ -132,9 +134,10 @@ video2glove/
   `minmax`.
 
 ### `validate.py`
-* Trains a dependency-free nearest-centroid classifier on synthetic features,
-  tests on a synthetic holdout and on a real dataset (A3 or SignBridge via column
-  mapping), and prints **accuracy gap**. Run with `./v2g validate`.
+* Evaluates classifiers on REAL glove datasets only (E1, SignBridge, A3).
+  Scalers are fit on the train split only and splits are grouped by real
+  subject/session/person. Reports 10-run mean±std accuracy. Run with
+  `./v2g validate --all --runs 10`.
 
 ### `tests/test_pipeline.py`
 * Asserts single output = 100 rows × 27 A3 columns and dual output = 33 columns
@@ -149,7 +152,7 @@ video2glove/
 ./v2g calibrate                                                    # rebuild a3_stats.json
 ./v2g alphabet                                                     # English A-Y (no J/Z) CSV
 ./v2g compare --syn output/single_hand/alef_P0.csv --label alef
-./v2g validate --train output/single_hand/english_alphabet_single_hand.csv --test <real.csv>
+./v2g validate --all --runs 10
 ./v2g test
 ```
 
